@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="wrap">
+  <div class="intro">
+    <h1><em>T</em>oday’s call list<b>.</b></h1>
+    <div class="date">{{icon('calendar-days')}}<span id="today"></span></div>
+  </div>
+  <div id="stats" aria-label="Lead totals"></div>
+  <div id="notice" role="status"></div>
+  <div class="layout">
+    <section class="panel queue">
+      <div class="queuehead">
+        <h2>Lead queue</h2>
+        <div class="search">{{icon('search')}}<input type="search" id="search" aria-label="Search leads" placeholder="Search leads"></div>
+      </div>
+      <div class="filters">
+        <span id="count" role="status"></span>
+        <label><input type="checkbox" id="excluded"> Show opted-out leads</label>
+      </div>
+      <div class="scroll">
+        <table aria-label="Lead queue in priority order">
+          <thead><tr><th>Customer</th><th>Loan amount</th><th>Priority</th><th aria-label="Open lead"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="noresults" hidden>No matching leads. Try another search.</p>
+      </div>
+    </section>
+    <section class="panel detail" id="detail" aria-label="Call workspace" tabindex="-1">
+      <button id="back">{{icon('arrow-left')}} Back to queue</button>
+      <div id="empty">Select a customer to log a call.</div>
+      <div id="editor" hidden>
+        <div class="customer">
+          <div id="avatar"></div>
+          <div><h2 id="name"></h2><div id="number"></div></div>
+          <span id="heat"></span>
+        </div>
+        <div class="tabs">
+          <button id="logtab" aria-pressed="true">{{icon('phone-call')}} Log call</button>
+          <button id="historytab" aria-pressed="false">{{icon('history')}} Call history</button>
+        </div>
+        <div id="message" role="status"></div>
+        <form id="callform">
+          <div class="pair">
+            <label>Outcome<select id="outcome">
+              <option value="answered">Answered</option><option value="no answer">No answer</option>
+              <option value="call back">Call back</option><option value="not interested">Not interested</option>
+            </select></label>
+            <label>Interest<select id="interest"><option value="">Unspecified</option><option value="hot">Hot</option><option value="warm">Warm</option><option value="cold">Cold</option></select></label>
+          </div>
+          <label>Call notes<textarea id="notes" rows="3" placeholder="What did the customer say?" maxlength="4000"></textarea></label>
+          <button type="button" id="assist" class="btn outline">{{icon('sparkles')}}<span>Suggest with Gemini</span></button>
+          <div class="review">
+            <label>Summary<input id="summary" maxlength="4000" placeholder="Review or enter a short summary"></label>
+            <label>Next action<input id="action" maxlength="4000" placeholder="What should happen next?"></label>
+            <label>Follow-up (IST)<input id="followup" type="datetime-local"></label>
+          </div>
+          <button class="btn green" id="save">{{icon('save')}} Save call record</button>
+        </form>
+        <div id="history" hidden></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+<main class="wrap signin">
+  <form method="post" class="loginbox">
+    <h1><em>W</em>elcome back<b>!</b></h1>
+    <p>Enter your PIN to open your call list.</p>
+    <label for="pin">Access PIN</label>
+    <div class="pinbox">
+      {{icon('lock-keyhole')}}
+      <input type="password" id="pin" name="pin" placeholder="Enter your PIN" autocomplete="current-password" required>
+      <button type="button" id="reveal" aria-label="Show PIN" aria-pressed="false">{{icon('eye')}}{{icon('eye-off')}}</button>
+    </div>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <button type="submit" class="btn green">Enter workspace {{icon('arrow-right')}}</button>
+  </form>
+  <img class="illustration" alt="" src="/static/call-desk.png" width="1536" height="1024">
+</main>
+<footer>Demo workspace · Fictional customer data only</footer>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% macro icon(name) -%}
+<span class="icon" aria-hidden="true" style="--icon:url('/static/icons/{{name}}.svg')"></span>
+{%- endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if csrf %}<meta name="csrf" content="{{ csrf }}">{% endif %}
+  <title>{% block title %}Today's call list{% endblock %} | Finequs Call Desk</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/motion.js"></script>
+</head>
+<body class="{% block page %}desk{% endblock %}">
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="mark">{{icon('headset')}}</span>Finequs<span class="product">Call Desk</span></div>
+    <span class="demo">Internship demo</span>
+    {% if csrf %}<button class="btn red" id="logout">{{icon('log-out')}} Sign out</button>{% endif %}
+  </div>
+</header>
+{% block content %}{% endblock %}
+</body>
+</html>
